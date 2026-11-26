@@ -42,59 +42,50 @@ trailer, no "generated with" line — even if the harness suggests one.
 
 ## Body template
 
+**Condensed, TL;DR first.** Aim for one screen. One line per bullet. Cut what
+the diff or the commit messages already say: no commit-by-commit walkthrough,
+no list of every scenario, no deployment notes or out-of-scope list (they serve
+the maintainer, not the reviewer — they stay in the spec and the QA log).
+
 Empty sections: delete them rather than writing "none". The headings below are
 in English; translate them when the repository writes in another language.
 
 ```markdown
-## Context
+## TL;DR
 
-<ticket and need in 2-3 lines, from the end user's or operator's point of view>
-
-## What changes
-
-<the smallest diagram that makes it clear: component tree, call tree, file-tree
-diff, mermaid sequence — or a short list>
+- <ticket — the problem, from the end user's or operator's point of view>
+- <cause, in one line>
+- <the fix, in one or two lines>
 
 ## Key points for review
 
 - <non-obvious design decision, and why over the alternative>
 - <invariant the code keeps and a change would break>
-- <area to focus the review on>
 
 ## Checked
 
-- Tests: <command> → <N tests / N scenarios, 0 failures>
-- Local QA: <journeys and screens checked, measurements, error states, emails,
-  database effects> — <what the user checked>
+- Tests: <command> → <N tests / N scenarios, 0 failures>; new ones fail on the
+  previous code
+- Local QA: <journeys checked, in one line>
 
 ## Fixes made during QA
 
-- <gap found → fix> (<commit>)
+- <gap → fix> (<commit>)
 
-## Prior review decisions
+## Review decisions not fixed
 
-Independent code review, high effort, run before opening.
+Independent code review, high effort, run before opening; <N> findings fixed.
 
-| Finding | Decision | Reason |
-|---|---|---|
-| <file:line — finding> | fixed (<commit>) / not fixed / deferred | <reason> |
+| Finding | Reason |
+|---|---|
+| <file:line — finding> | <reason> |
 
-Findings not fixed or deferred were left deliberately; please raise them only if
-the reason given does not hold.
-
-## Deployment
-
-<migrations, new environment variables or ones without a default, deployment
-order between repositories, manual action — or delete the section>
-
-## Out of scope
-
-<what is deliberately left aside, and where it is tracked>
+Left deliberately: raise them only if the reason does not hold.
 ```
 
 ## Quality bar
 
 Re-read the body as a reviewer who sees only it and the diff: can they conclude
 without asking a single question whose answer is already known? Does every
-review decision have its reason? Is every new environment variable, migration or
-dependency announced?
+finding left unfixed have its reason? Is there a line the diff already says?
+Delete it.
