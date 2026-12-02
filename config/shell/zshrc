@@ -298,13 +298,18 @@ if command -v fastfetch >/dev/null 2>&1; then
   fastfetch
 fi
 
+if command -v atuin >/dev/null 2>&1; then
+  eval "$(atuin init zsh)"
+  source <(atuin gen-completions --shell zsh)
+fi
+
 function vpn-isi() {
   sudo openvpn --config "$HOME/vpn/isi.me.ovpn" --auth-user-pass =(pass show vpn/isi/creds) --auth-nocache
 }
 
 function gh_token() {
   export GITHUB_TOKEN=$(pass github/token)
-  export NPM_AUTH_TOKEN=$GITHUB_TOKEN
+  export GITHUB_AUTH_TOKEN=$GITHUB_TOKEN
 }
 
 function glab_token() {

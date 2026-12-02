@@ -143,6 +143,7 @@ dev:
     python
     node
     go
+    atuin
   sh:
     - cli: hunk
       sh: curl -fsSL https://hunk.dev/install.sh | sh
