@@ -10,8 +10,9 @@ return {
 		toggle = { map = LazyVim.safe_keymap_set },
 		words = { enabled = true },
 		picker = {
-			hidden = true,
-			ignored = true,
+			sources = {
+				files = { hidden = true },
+			},
 		},
 		explorer = {
 			hidden = true,
