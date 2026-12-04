@@ -402,7 +402,21 @@ tasks:
 
         mkdir -p "$HOME/.config"
 
-        cp -r config/* "$HOME/.config"
+        for config_dir in config/*; do
+          [ "$config_dir" = config/git ] && continue
+          cp -r "$config_dir" "$HOME/.config"
+        done
+
+        GIT_CONFIG_DIR="$HOME/.config/git"
+        GIT_CONFIG_FILE="$GIT_CONFIG_DIR/config"
+        mkdir -p "$GIT_CONFIG_DIR"
+        cp -r config/git/template "$GIT_CONFIG_DIR"
+        if [ -e "$GIT_CONFIG_FILE" ]; then
+          OBJECT_FORMAT="$(git config --file config/git/config --get init.defaultObjectFormat)"
+          git config --file "$GIT_CONFIG_FILE" --replace-all init.defaultObjectFormat "$OBJECT_FORMAT"
+        else
+          cp config/git/config "$GIT_CONFIG_FILE"
+        fi
 
         for rc in .bashrc .zshrc; do
           rc_file="$HOME/$rc"

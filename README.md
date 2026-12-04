@@ -81,7 +81,7 @@ task ai-local
 # link agent skills (see "agent skills" above)
 task agent-skills
 
-# configure the secret-detection pre-commit hook for future git init/git clone
+# set the default for git init to SHA-256 and configure the pre-commit hook
 # (already included in task user-all)
 task user-config githook
 
