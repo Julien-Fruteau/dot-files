@@ -74,7 +74,7 @@ task user-all
 task dev
 # devops packages
 task devops
-# AI coding agents (included in all)
+# AI coding agents and Matt Pocock skills for Codex and Claude Code (included in all)
 task ai
 # local llama.cpp environment (manual, Arch/Omarchy/Fedora, not included in all)
 task ai-local
