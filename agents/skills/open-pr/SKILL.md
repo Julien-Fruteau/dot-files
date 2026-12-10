@@ -31,10 +31,13 @@ touched repository.
 4. **Write** the title and body (template below), in the repository's language.
    Several repositories touched: one PR per repository, each complete for its
    diff, with a link to the others and the merge order if it matters.
-5. **Have it reviewed**: show the title and body to the user, ask whether they
-   want a draft or a ready PR. Nothing goes out before they agree.
-6. **Publish**: `git push -u origin <branch>`, then `gh pr create --title …
-   --body-file …` (`--draft` depending on the answer). Give the URLs.
+5. **Publish without asking**: invoking this skill is the go-ahead. Run
+   `git push -u origin <branch>`, then `gh pr create --title … --body-file …`,
+   ready for review — `--draft` only if the argument or the user asked for it.
+   Stop and ask instead only if step 2 failed (dirty tree, base ahead, failing
+   tests). Give the URLs, with the title and body as published.
+6. **Fix after the fact** if the user objects: `gh pr edit` the title or body,
+   `gh pr ready --undo` to turn it back into a draft.
 7. **Record** the URLs in `qa-log.md` and in the spec.
 
 No agent signature in the title, the body or the commits — no `Co-Authored-By`
