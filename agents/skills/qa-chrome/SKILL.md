@@ -16,7 +16,13 @@ finds everything in it. Template: [`assets/qa-log.md`](assets/qa-log.md). Write
 the log, like the commits, in the language the project documents itself in.
 
 The user starts the back end, the front end and any side services. Never start
-or restart a server yourself: check that it answers, and ask.
+or restart a server yourself: check that it answers, and ask. The QA Chrome is
+the exception: start it yourself if its port does not answer.
+
+**Driven mode.** When the argument says *driven mode* and gives a status file,
+another session (`/deliver-spec`) runs this QA unattended and watches you
+through Herdr. What changes is in [Driven mode](#driven-mode) at the end; every
+other rule holds.
 
 **Project agent docs** means whichever instruction files the project gives its
 agents — `AGENTS.md`, `CLAUDE.md`, or both, at the workspace root and in each
@@ -29,7 +35,8 @@ the code wins.
 1. **Find the spec** from the argument (a path, or a ticket key to look up where
    the project agent docs say specs live). Read the spec, its stories, and the
    project agent docs: local URLs, ports, how to log in, test accounts, known
-   pitfalls.
+   pitfalls. Logging in with the user's `pass` accounts:
+   [`references/accounts.md`](references/accounts.md).
 2. **Locate the code**: for each touched repository, current branch, commits
    since the base (`git log <base>..HEAD`), working-tree state. A repository not
    on the ticket's branch invalidates the whole QA — say so.
@@ -139,3 +146,31 @@ QA is green.
 3. If the project agent docs did not know something the QA had to discover (how
    to log in locally, test account, port, pitfall), offer to add it there.
 4. Report the outcome in a few lines and suggest `/open-pr`.
+
+## Driven mode
+
+Another session chains this QA after the implementation and watches it through
+Herdr. Nobody approves as you go, so:
+
+- **Status file.** Before ending any turn that waits, write one line to the
+  status file you were given, then say the same thing in your last message:
+  `waiting-login`, `waiting-user <what>`, `waiting-visual <screen>`,
+  `waiting-backend-restart`, `spec-question <question>`, and at the end
+  `done fixes=<N>` (N = findings fixed with a commit). The watcher acts on it.
+- **Plan.** Write it in `qa-log.md` and run it: it is approved by construction.
+  Mention in the log that it was auto-approved.
+- **Accounts.** Use the approved accounts of the project accounts file. First
+  time, or a role is missing: ask the user (`waiting-user accounts`) as
+  `references/accounts.md` says.
+- **Visual checkpoints.** Ask the user as usual (`waiting-visual`). If the
+  watcher tells you nobody answered within 10 minutes, mark them
+  *not validated — no answer* with what you measured, and carry on.
+- **Decide before asking.** For anything that is not the user's to decide,
+  spend up to ~5 minutes finding the most correct option for this project and
+  its effort, decide, and log the reason.
+- **Unfixed gaps.** A gap you leave gets its reason in the findings log: the PR
+  reports it as a justified non-fix.
+- **No phase 2.** The watcher decides whether an independent review is needed
+  and runs it itself. After phase 1, do the wrap-up (spec re-read, "PR summary"
+  section), then write `done fixes=<N>`. Do not suggest `/open-pr`.
+

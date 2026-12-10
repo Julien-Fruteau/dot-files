@@ -11,19 +11,21 @@ If the MCP tools are not available in this agent, see
 ## Each QA session
 
 The QA Chrome must run with its debugging port open. Check with
-`curl -s http://127.0.0.1:9222/json/version`. Otherwise ask the user to start it:
+`curl -s http://127.0.0.1:9222/json/version`. Otherwise start it yourself,
+detached so it outlives your command, then check again:
 
 ```bash
 # Linux
-google-chrome --remote-debugging-port=9222 --user-data-dir="$HOME/.cache/chrome-qa" &
+setsid -f google-chrome --remote-debugging-port=9222 --user-data-dir="$HOME/.cache/chrome-qa" >/dev/null 2>&1
 # macOS
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/.cache/chrome-qa" &
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/.cache/chrome-qa" >/dev/null 2>&1 &
 ```
 
 (`chromium` works the same way.) The dedicated profile is required: Chrome
 refuses the debugging port on the default profile, and it keeps the QA apart
-from personal sessions. If the page requires a login, the user does it in that
-window; you wait.
+from personal sessions. If the page requires a login, use the project's test
+accounts ([`accounts.md`](accounts.md)); failing that, the user logs in in that
+window and you wait.
 
 ## Useful tools
 
