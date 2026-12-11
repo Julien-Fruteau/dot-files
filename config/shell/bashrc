@@ -129,12 +129,13 @@ export PATH
 export KUBECONFIG="$HOME/.kube/config:$HOME/.kube/enercal/config"
 export KUBE_EDITOR=nvim
 
+if command -v mise >/dev/null 2>&1; then
+    # Make tools available before Bash runs the first prompt hook.
+    path_prepend "${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+    eval "$(mise activate bash)"
+fi
 if command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash 2>/dev/null || true)"
-fi
-
-if command -v mise >/dev/null 2>&1; then
-    eval "$(mise activate bash)"
 fi
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 

@@ -156,28 +156,16 @@ tasks:
         vars:
           CLI: '{{.ITEM | splitList "," | first}}'
           PKG: '{{.ITEM | splitList "," | last}}'
-          DTC: hello
           INSTALLER: '{{.CUSTOM_PACKAGE_MANAGER}} {{.ITEM | splitList "," | last}}'
       - echo "✅ Custom packages installed"
 
   install-custom-packages-sh:
-    vars:
-      COMMON:
-        ref: .CONFIG.sh.common
-      OS:
-        ref: index .CONFIG.sh .OS_CONFIG_SELECTOR
-      PACKAGES:
-        ref: concat .COMMON .OS
     cmds:
-      - echo "ℹ️ Installing custom packages via script"
-      - for:
-          var: PACKAGES
-        task: install-package
+      - task: install-package
         vars:
-          CLI: "{{.ITEM.pkg}}"
-          PKG: "{{.ITEM.pkg}}"
-          INSTALLER: "{{.ITEM.sh}}"
-      - echo "✅ Custom packages via script installed"
+          CLI: getnf
+          PKG: getnf
+          INSTALLER: curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash
 
   install-custom-packages-test-file:
     vars:
@@ -338,12 +326,23 @@ tasks:
 
   # =====================
 
+  install-mise:
+    run: once
+    cmds:
+      - task: install-package
+        vars:
+          CLI: mise
+          PKG: mise
+          INSTALLER: '{{if eq .OS_CONFIG_SELECTOR "arch"}}{{.DISTRO_PACKAGE_MANAGER}} mise{{else}}curl -fsSL https://mise.run | sh{{end}}'
+
   user-packages:
     desc: "🖥️ Install shell and core terminal dependencies"
     cmds:
       - echo "ℹ️ Installing system and terminal requirements"
       - task: install-package-manager
       - task: install-system-packages
+      - task: install-mise
+      - mise use -g {{join " " .CONFIG.terminal.mise}}
       - task: install-custom-packages-sh
       - task: install-custom-packages
       - task: install-custom-packages-test-file

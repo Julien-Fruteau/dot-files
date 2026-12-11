@@ -12,13 +12,10 @@ system:
     unzip
     kitty
     pass
-    jq
     rsync
     inotifywait,inotify-tools
   arch: |
     gpgconf,gnupg
-    mise
-    usage
   fedora: |
     gpgconf,gnupg2
   other: |
@@ -27,30 +24,13 @@ system:
 # installed with custom package manager (paru, brew)
 custom:
   common: |
-    fzf
     docker
     docker-compose
-    lazydocker
-    lazygit
-    fd
-    nvim,neovim
-    rg,ripgrep
-    wt,worktrunk
-    fastfetch
-    gitleaks
-    bat
-    eza
-    zoxide
-    glab
     tuicr
   arch: |
     docker-credential-pass
-    gh,github-cli
-    yq,go-yq
   other: &brew_packages |
     docker-credential-pass,docker-credential-helper
-    gh
-    yq
   fedora: *brew_packages
 
 # installed with distro package manager for os with systemd
@@ -76,19 +56,26 @@ files:
       file: $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
   fedora: *brew_zsh_plugins
 
-sh:
-  common:
-  - pkg: getnf
-    sh: curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash
-  - pkg: spf 
-    sh: bash -c "$(curl -sLo- https://superfile.dev/install.sh)"
-  arch: []
-  other: &portable_shell_tools
-    - pkg: mise
-      sh: curl -fsSL https://mise.run | sh
-    - pkg: usage
-      sh: mise use -g usage
-  fedora: *portable_shell_tools
+terminal:
+  mise:
+    - usage
+    - jq
+    - yq
+    - fzf
+    - lazydocker
+    - lazygit
+    - fd
+    - neovim
+    - ripgrep
+    - worktrunk
+    - fastfetch
+    - gitleaks
+    - bat
+    - eza
+    - zoxide
+    - glab
+    - gh
+    - superfile
 
 # Optional system integrations, installed with the distro package manager.
 wayland:

@@ -106,11 +106,12 @@ This disables Fcitx suggestions and its XCompose sequences. Apply this setting
 independently with `task omarchy-disable-fcitx`. If the session is inaccessible,
 log out and back in to apply it. Other distributions skip this step.
 
-The terminal setup installs jq, rsync, inotify-tools, bat, eza, zoxide and
-Mike Farah's yq. Fedora uses its own package selection; mise is installed with
-its official installer and usage through mise, before development tasks run.
-GitHub CLI uses `github-cli` on Arch and `gh` on Homebrew. Hunk is included in
-`task dev`, and OpenCode in `task ai`.
+The terminal setup installs mise automatically
+and uses `mise use -g` for the tools listed in `task/config.yaml`.
+Run `mise up` to update them. Existing system installations are left in place.
+
+- `task user-packages` installs terminal tools including Neovim, Superfile,
+  GitHub CLI and Mike Farah's yq.
 
 ```bash
 # Wayland clipboard, including the shell secret-copy functions

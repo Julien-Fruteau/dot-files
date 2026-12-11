@@ -259,11 +259,8 @@ fi
 export KUBECONFIG="$HOME/.kube/config:$HOME/.kube/enercal/config"
 export KUBE_EDITOR="nvim"
 
-command -v fzf >/dev/null && source <(fzf --zsh)
-
-# Development toolchains (python/node/go/rust) are managed by mise + rustup,
-# see task/config.yaml
 if command -v mise >/dev/null 2>&1; then eval "$(mise activate zsh)"; fi
+command -v fzf >/dev/null && source <(fzf --zsh)
 
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
