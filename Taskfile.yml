@@ -495,42 +495,16 @@ tasks:
   # =====================
 
   devops:
+    deps: [install-mise]
     desc: Install DevOps tools (kubectl, helm, k9s, etc.)
-    vars:
-      PACKAGES:
-        ref: .CONFIG.devops.common | splitLines | compact
-      SH_PACKAGES:
-        ref: .CONFIG.devops.sh
     cmds:
-      - echo "ℹ️ Installing devops tools"
-      - for:
-          var: PACKAGES
-        task: install-package
-        vars:
-          CLI: '{{.ITEM | splitList "," | first}}'
-          PKG: '{{.ITEM | splitList "," | last}}'
-          INSTALLER: '{{.CUSTOM_PACKAGE_MANAGER}} {{.ITEM | splitList "," | last}}'
-      - for:
-          var: SH_PACKAGES
-        task: install-package
-        vars:
-          CLI: "{{.ITEM.cli}}"
-          PKG: "{{.ITEM.cli}}"
-          INSTALLER: "{{.ITEM.sh}}"
-
+      - mise use -g {{join " " .CONFIG.devops.mise}}
+      - npx skills add ogulcancelik/herdr --skill herdr -g
       - |
-        if command -v herdr >/dev/null 2>&1; then
-          echo "ℹ️ Adding herdr skill"
-          npx skills add ogulcancelik/herdr --skill herdr -g
-          echo "✅ herdr skill added"
-        else
-          echo "⏭️  herdr not found, skipping herdr skill"
-        fi
-      - |
-        if helm diff --help >/dev/null 2>&1; then
+        if mise exec -- helm diff --help >/dev/null 2>&1; then
           echo "✅ helm diff found"
         else
-         helm plugin install --verify=false https://github.com/databus23/helm-diff
+          mise exec -- helm plugin install --verify=false https://github.com/databus23/helm-diff
           echo "✅ helm diff installed"
         fi
       - echo "✅ Devops tools installed"
@@ -538,28 +512,15 @@ tasks:
   # =====================
 
   dev:
+    deps: [install-mise]
     desc: Install Development tools
-    vars:
-      COMMON_PACKAGES:
-        ref: .CONFIG.dev.common | splitLines | compact
-      SH_PACKAGES:
-        ref: .CONFIG.dev.sh
     cmds:
-      - echo "ℹ️ Installing dev tools"
-      - for:
-          var: COMMON_PACKAGES
-        task: install-package
+      - mise use -g {{join " " .CONFIG.dev.mise}}
+      - task: install-package
         vars:
-          CLI: '{{.ITEM | splitList "," | first}}'
-          PKG: '{{.ITEM | splitList "," | last}}'
-          INSTALLER: 'mise use -g {{.ITEM | splitList "," | last}}'
-      - for:
-          var: SH_PACKAGES
-        task: install-package
-        vars:
-          CLI: "{{.ITEM.cli}}"
-          PKG: "{{.ITEM.cli}}"
-          INSTALLER: "{{.ITEM.sh}}"
+          CLI: rustup
+          PKG: rustup
+          INSTALLER: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh && rustup toolchain install stable
       - echo "✅ Dev tools installed"
 
   # =====================
@@ -676,10 +637,10 @@ tasks:
   # =====================
 
   all:
-    desc: 🔱 Install all (user-all, devops, dev, ai, agent-skills; excludes manual ai-local)
+    desc: 🔱 Install all (user-all, dev, devops, ai, agent-skills; excludes manual ai-local)
     cmds:
       - task: user-all
-      - task: devops
       - task: dev
+      - task: devops
       - task: ai
       - task: agent-skills

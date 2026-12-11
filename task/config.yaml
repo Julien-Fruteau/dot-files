@@ -111,31 +111,21 @@ desktop:
     pipewire-pulseaudio
     xdg-desktop-portal-gnome
 
-# installed with custom package manager
 devops:
-  common: |
-    kubectl
-    k9s
-    helm
-    stern
-  sh:
-    - cli: herdr
-      sh: curl -fsSL https://herdr.dev/install.sh | sh
+  mise:
+    - kubectl
+    - k9s
+    - helm
+    - stern
+    - herdr
 
-# helm-diff installed via helm, check Taskfile.
-
-# installed with mise
 dev:
-  common: |
-    python
-    node
-    go
-    atuin
-  sh:
-    - cli: hunk
-      sh: curl -fsSL https://hunk.dev/install.sh | sh
-    - cli: rustup
-      sh: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh && rustup toolchain install stable
+  mise:
+    - python
+    - node
+    - go
+    - atuin
+    - hunk
 
 # AI coding agents installed via their official shell installers
 ai:

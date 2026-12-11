@@ -65,7 +65,7 @@ cd dot-files
 which go-task && alias task='go-task'
 # review `task/config.yaml` for the packages installed
 
-# all (user, devops, dev, AI coding agents, agent skills)
+# all (user, dev, devops, AI coding agents, agent skills)
 task all
 
 # user packages and configuration
@@ -106,12 +106,15 @@ This disables Fcitx suggestions and its XCompose sequences. Apply this setting
 independently with `task omarchy-disable-fcitx`. If the session is inaccessible,
 log out and back in to apply it. Other distributions skip this step.
 
-The terminal setup installs mise automatically
-and uses `mise use -g` for the tools listed in `task/config.yaml`.
+The terminal, development and DevOps tasks install mise automatically
+and use `mise use -g` for the tools listed in `task/config.yaml`.
 Run `mise up` to update them. Existing system installations are left in place.
 
 - `task user-packages` installs terminal tools including Neovim, Superfile,
   GitHub CLI and Mike Farah's yq.
+- `task dev` installs Python, Node.js, Go, Atuin and Hunk. Rust uses rustup.
+- `task devops` installs kubectl, k9s, Helm, Stern and Herdr. Helm manages
+  helm-diff. The Herdr skill requires npx from Node.js.
 
 ```bash
 # Wayland clipboard, including the shell secret-copy functions
