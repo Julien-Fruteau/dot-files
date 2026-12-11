@@ -106,7 +106,7 @@ This disables Fcitx suggestions and its XCompose sequences. Apply this setting
 independently with `task omarchy-disable-fcitx`. If the session is inaccessible,
 log out and back in to apply it. Other distributions skip this step.
 
-The terminal, development and DevOps tasks install mise automatically
+The terminal, development, DevOps and AI tasks install mise automatically
 and use `mise use -g` for the tools listed in `task/config.yaml`.
 Run `mise up` to update them. Existing system installations are left in place.
 
@@ -115,6 +115,8 @@ Run `mise up` to update them. Existing system installations are left in place.
 - `task dev` installs Python, Node.js, Go, Atuin and Hunk. Rust uses rustup.
 - `task devops` installs kubectl, k9s, Helm, Stern and Herdr. Helm manages
   helm-diff. The Herdr skill requires npx from Node.js.
+- `task ai` installs OpenCode, Codex, Claude Code and Pi. Run `task dev` and
+  `task devops` first for Node.js and Herdr.
 
 ```bash
 # Wayland clipboard, including the shell secret-copy functions

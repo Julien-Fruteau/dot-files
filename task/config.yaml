@@ -127,8 +127,12 @@ dev:
     - atuin
     - hunk
 
-# AI coding agents installed via their official shell installers
 ai:
+  mise:
+    - opencode
+    - codex
+    - claude
+    - pi
   pi_packages:
     - git:github.com/huggingface/pi-llama
     - npm:pi-subagents
@@ -140,16 +144,3 @@ ai:
     - claude
     - codex
     - pi
-  sh:
-    - cli: opencode
-      pkg: OpenCode
-      sh: curl -fsSL https://opencode.ai/install | bash
-    - cli: codex
-      pkg: Codex
-      sh: sh -c 'curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh'
-    - cli: claude
-      pkg: Claude Code
-      sh: sh -c 'curl -fsSL https://claude.ai/install.sh | bash'
-    - cli: pi
-      pkg: Pi
-      sh: sh -c 'curl -fsSL https://pi.dev/install.sh | sh'
