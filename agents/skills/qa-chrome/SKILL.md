@@ -1,7 +1,6 @@
 ---
 name: qa-chrome
 description: QA a ticket on the locally running front end and back end — user journeys driven in a visible Chrome through the Chrome DevTools MCP, visual checks done together with the user, a fix/re-check loop, an independent code review, and the spec kept in sync. Last step before /open-pr.
-disable-model-invocation: true
 argument-hint: "<spec path or ticket key>"
 ---
 
